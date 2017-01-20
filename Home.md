@@ -68,7 +68,8 @@ or
 
 `chui -n MyApp -t navigation -o ios`
 
-### ES6
+ES6
+---
 
 By default `chui` create a project that uses standard ES5, which works on all current browsers. If you would like to take advantage of all the advanced features in ES6, especially modules, you can tell `chui` to create your project with support for those with the `-j` flag:
 
@@ -88,3 +89,53 @@ Open the project in your text editor. You'll be working and creating all your Ja
 `gulp`
 
 This will run Babel to transpile your ES6 code into ES5. Then it will use JSPM to bundle up all the ES6 models into on bundles. It will minify it and put it in your project's `js` folder as app.js. You project's `index.html` file is already setup to load that file. After creating your `app.js` file, `gulp` starts a Node server instance on port 4040 and opens your project in your default browser. By default the build script also watches the files in your `dev` folder. However, if after building you create new JavaScript files in the `dev` folder, you'll need to stop the server and run `gulp` again so that those are watched as well. 
+
+Custom Build
+------------
+
+You can create a project with a minimal build of ChocolateChip-UI. This allows you to import only the widgets you are going to use in your project. The base includes support for navigation lists, everything else will have to be imported.
+
+To create a custom build, use the `-c` flag when creating your project:
+
+    chui -n MyProject -j -c
+
+This will give you a `src` folder inside your project's `dev` folder. You can import whatever modules you need from there. Some modules have dependencies, so they import them automatically when you import them:
+
+* Box imports promises
+* Fetch imports promises
+* Android-ripple imports color-contrast
+* Form imports validators
+
+When importing widget modules, no need to use the name. Just import the path:
+
+    import './src/range';
+    import './src/switches';
+    import './src/popup';
+    import './src/sheets';
+
+Check out the JSPM versions of the reference apps. Look at the code in their `dev` folders to see how they import ChocolateChip-UI modules.
+
+Here are all the importable modules in the `src` folder:
+
+* android-ripple
+* box
+* color-contrast
+* editable
+* fetch
+* form
+* formatters
+* multi-select-list
+* paging
+* popover
+* popup
+* promises
+* range
+* segmented
+* select-list
+* serialize
+* sheets
+* slideout
+* stepper
+* switches
+* tabbar
+* validators
